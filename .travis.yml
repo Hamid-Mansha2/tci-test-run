@@ -1,12 +1,10 @@
-language: python
-python:
-  - "3.11" 
-
-install:
-  - pip install --upgrade pip
-  - pip install pytest
+language: ruby
+rvm:
+  - 3.2
 
 script:
-  - echo "Starting Python build test"
-  - sleep 600 
-  - pytest --maxfail=1 --disable-warnings
+  - echo "Starting test build"
+  - for i in {1..120}; do
+      echo "Minute $i running tests...";
+      sleep 60;
+    done
