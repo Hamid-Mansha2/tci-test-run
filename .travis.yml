@@ -1,0 +1,9 @@
+language: ruby
+rvm:
+  - 3.2
+cache: bundler
+install:
+  - bundle install --jobs=3 --retry=3
+script:
+  - bundle exec rake db:create db:migrate RAILS_ENV=test
+  - bundle exec rake test
