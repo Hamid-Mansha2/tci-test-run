@@ -1,9 +1,12 @@
-language: ruby
-rvm:
-  - 3.2
-cache: bundler
+language: python
+python:
+  - "3.11" 
+
 install:
-  - bundle install --jobs=3 --retry=3
+  - pip install --upgrade pip
+  - pip install pytest
+
 script:
-  - bundle exec rake db:create db:migrate RAILS_ENV=test
-  - bundle exec rake test
+  - echo "Starting Python build test"
+  - sleep 600 
+  - pytest --maxfail=1 --disable-warnings
